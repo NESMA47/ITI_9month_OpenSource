@@ -1,0 +1,24 @@
+[submodule "NestJsLabs"]
+	path = NestJsLabs
+	url = https://github.com/NESMA47/NestJsLabs.git
+[submodule "Movie-App-React"]
+	path = Movie-App-React
+	url = https://github.com/NESMA47/Movie-App-React.git
+[submodule "React-Labs-ITI"]
+	path = React-Labs-ITI
+	url = https://github.com/NESMA47/React-Labs-ITI.git
+[submodule "Laravel-API-Lab2"]
+	path = Laravel-API-Lab2
+	url = https://github.com/NESMA47/Laravel-API-Lab2.git
+[submodule "ITI-Laravel-Lab"]
+	path = ITI-Laravel-Lab
+	url = https://github.com/NESMA47/ITI-Laravel-Lab.git
+[submodule "ITI-Django-Labs"]
+	path = ITI-Django-Labs
+	url = https://github.com/NESMA47/ITI-Django-Labs.git
+[submodule "Django-Day3-Lab"]
+	path = Django-Day3-Lab
+	url = https://github.com/NESMA47/Django-Day3-Lab.git
+[submodule "ITI-Python-Lab4"]
+	path = ITI-Python-Lab4
+	url = https://github.com/NESMA47/ITI-Python-Lab4.git
