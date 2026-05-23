@@ -6,7 +6,6 @@
     'depends': ['base'],
     'sequence': 1,      
     'data': [
-        'security/ir.model.access.csv',
         'views/patient_views.xml',
         'views/menus.xml',
     ],
