@@ -6,23 +6,46 @@
         <field name="model">hms.patient</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                
                 <sheet>
-                    <field name="image" widget="image"/>
+                    <field name="image" widget="image" class="oe_avatar"/>
                     <group>
-                        <field name="first_name"/>
-                        <field name="last_name"/>
-                        <field name="birth_date"/>
-                        <field name="age"/>
-                        <field name="blood_type"/>
-                        <field name="cr_ratio"/>
-                        <field name="pcr"/>
+                        <group string="Personal Information">
+                            <field name="first_name"/>
+                            <field name="last_name"/>
+                            <field name="birth_date"/>
+                            <field name="age"/>
+                            <field name="blood_type"/>
+                        </group>
+                        <group string="Medical &amp; Department Info">
+                            <field name="department_id"/>
+                            <field name="capacity"/>
+                            <field name="doctor_ids" widget="many2many_tags" 
+                                   readonly="not department_id"/>
+                            <field name="pcr"/>
+                            <field name="cr_ratio"/>
+                        </group>
                     </group>
                     <group>
                         <field name="address"/>
                     </group>
+                    
                     <notebook>
-                        <page string="Medical History">
+                        <page string="Medical History" invisible="age &lt; 50">
                             <field name="history"/>
+                        </page>
+                        
+                        <page string="Log History">
+                            <field name="log_history_ids" readonly="1">
+                                <list>
+                                    <field name="create_uid" string="Created By"/>
+                                    <field name="create_date" string="Date and Time"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>
@@ -30,8 +53,8 @@
         </field>
     </record>
 
-    <record id="view_hms_patient_tree" model="ir.ui.view">
-        <field name="name">hms.patient.tree</field>
+    <record id="view_hms_patient_list" model="ir.ui.view">
+        <field name="name">hms.patient.list</field>
         <field name="model">hms.patient</field>
         <field name="arch" type="xml">
             <list>
@@ -39,7 +62,7 @@
                 <field name="last_name"/>
                 <field name="age"/>
                 <field name="blood_type"/>
-                <field name="pcr"/>
+                <field name="department_id"/> <field name="state" widget="badge"/> <field name="pcr"/>
             </list>
         </field>
     </record>
