@@ -1,55 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <record id="view_hms_patient_form" model="ir.ui.view">
-        <field name="name">hms.patient.form</field>
-        <field name="model">hms.patient</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <field name="image" widget="image"/>
+   <record id="view_hms_patient_form" model="ir.ui.view">
+    <field name="name">hms.patient.form</field>
+    <field name="model">hms.patient</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <field name="image" widget="image" class="oe_avatar"/>
+                <group>
                     <group>
                         <field name="first_name"/>
                         <field name="last_name"/>
                         <field name="birth_date"/>
                         <field name="age"/>
+                    </group>
+                    <group>
                         <field name="email"/>
                         <field name="blood_type"/>
                         <field name="cr_ratio"/>
                         <field name="pcr"/>
+                        <field name="department_id"/>
                     </group>
-                    <group>
-                        <field name="address"/>
-                    </group>
-                    <notebook>
-                        <page string="Medical History">
-                            <field name="history"/>
-                        </page>
-                    </notebook>
-                </sheet>
-            </form>
-        </field>
-    </record>
-
-    <record id="view_hms_patient_list" model="ir.ui.view">
-        <field name="name">hms.patient.list</field>
-        <field name="model">hms.patient</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="first_name"/>
-                <field name="last_name"/>
-                <field name="age"/>
-                <field name="email"/>
-                <field name="blood_type"/>
-                <field name="pcr"/>
-            </list>
-        </field>
-    </record>
-
-    <record id="action_hms_patient" model="ir.actions.act_window">
-        <field name="name">Patients</field>
-        <field name="res_model">hms.patient</field>
-        <field name="view_mode">list,form</field>
-    </record>
-
+                </group>
+                <group groups="hms.group_hms_manager">
+                    <field name="doctor_ids" widget="many2many_tags"/>
+                </group>
+                <group>
+                    <field name="address"/>
+                </group>
+                <notebook>
+                    <page string="Medical History">
+                        <field name="history"/>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
 </odoo>

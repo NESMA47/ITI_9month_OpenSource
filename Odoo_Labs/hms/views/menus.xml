@@ -19,6 +19,7 @@
               name="Doctors"
               parent="menu_hms_root"
               action="action_hms_doctors"
-              sequence="3"/>
+              sequence="3"
+              groups="hms.group_hms_manager"/>
 
 </odoo>

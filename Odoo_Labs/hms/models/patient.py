@@ -1,7 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import date
-import re
 
 class HmsPatient(models.Model):
     _name = 'hms.patient'
@@ -24,6 +23,7 @@ class HmsPatient(models.Model):
     age           = fields.Integer(string='Age', compute='_compute_age', store=True)
     email         = fields.Char(string='Email')
     department_id = fields.Many2one('hms.department', string='Department')
+    doctor_ids    = fields.Many2many('hms.doctors', string='Doctors')
 
     @api.depends('birth_date')
     def _compute_age(self):
@@ -33,13 +33,6 @@ class HmsPatient(models.Model):
             else:
                 rec.age = 0
 
-    @api.constrains('email')
-    def _check_email(self):
-        for rec in self:
-            if rec.email:
-                pattern = r'^[^@]+@[^@]+\.[^@]+$'
-                if not re.match(pattern, rec.email):
-                    raise ValidationError('Please enter a valid email address!')
-                duplicate = self.search([('email', '=', rec.email), ('id', '!=', rec.id)])
-                if duplicate:
-                    raise ValidationError('This email already exists for another patient!')
+    _sql_constraints = [
+        ('unique_patient_email', 'UNIQUE(email)', 'This email already exists for another patient')
+    ]
