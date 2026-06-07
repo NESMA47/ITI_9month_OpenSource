@@ -22,3 +22,7 @@
 [submodule "ITI-Python-Lab4"]
 	path = ITI-Python-Lab4
 	url = https://github.com/NESMA47/ITI-Python-Lab4.git
+[submodule "lab_four_api"]
+	path = lab_four_api
+	url = https://github.com/NESMA47/new-rails-minia.git
+	branch = lab_four_api
